@@ -1,0 +1,35 @@
+.catalogo {
+  max-width: var(--largura);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.catalogo-titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  font-size: clamp(40px, 7.6vw, 96px);
+  line-height: 1;
+  color: var(--branco);
+}
+
+.catalogo-texto { color: var(--branco); }
+.catalogo-controles { display: flex; flex-direction: column; gap: 14px; color: var(--branco); }
+.catalogo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.catalogo-ordem { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+
+.catalogo-ordem select {
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 1px solid var(--grafite);
+  border-radius: 6px;
+  background: var(--preto);
+  color: var(--branco);
+  font: 700 16px/1.2 var(--fonte-texto);
+}
+
+.catalogo-contagem { margin: 0; font-size: 17px; }

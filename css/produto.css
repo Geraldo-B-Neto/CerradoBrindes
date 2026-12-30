@@ -1,0 +1,68 @@
+.produto { max-width: var(--largura); margin: 0 auto; color: var(--branco); }
+
+.trilha { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 16px; margin-bottom: 20px; }
+.trilha a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+
+.produto-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px; align-items: start; }
+.produto-foto { border-radius: 10px; overflow: hidden; }
+
+.produto-compra { display: flex; flex-direction: column; gap: 22px; }
+
+.produto-titulo {
+  margin: 0;
+  font: 300 clamp(40px, 5vw, 64px)/1.02 var(--fonte-titulo);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--latao);
+}
+
+.produto-resumo { margin: 0; font-size: 20px; line-height: 1.45; }
+.produto-preco { margin: 0; font-size: 18px; font-weight: 700; }
+
+.produto-campo { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.produto-campo legend, .produto-campo > label, .produto-rotulo { padding: 0; font-size: 17px; font-weight: 700; }
+.produto-campo legend { margin-bottom: 10px; }
+
+.produto-campo textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid var(--latao);
+  border-radius: 6px;
+  background: var(--preto);
+  color: var(--branco);
+  font: 400 18px/1.5 var(--fonte-texto);
+  resize: vertical;
+}
+
+.produto-campo textarea::placeholder { color: var(--cinza); opacity: .7; }
+.produto-dica, .produto-erro { margin: 0; font-size: 16px; }
+.produto-erro:empty { display: none; }
+.produto-erro { color: var(--brilho); font-weight: 700; }
+
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcao { position: relative; cursor: pointer; }
+.opcao input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.opcao span { display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border: 1px solid var(--grafite); border-radius: 6px; background: var(--preto); font-size: 17px; font-weight: 700; }
+.opcao input:checked + span { border-color: var(--latao); background: var(--latao); color: var(--preto); }
+
+.produto-adicionar { min-height: 56px; font-size: 18px; }
+
+.produto-detalhes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px; margin-top: 72px; font-size: 18px; line-height: 1.55; }
+.produto-detalhes h2, .relacionadas-titulo { margin: 0 0 18px; font: 300 30px/1.1 var(--fonte-titulo); text-transform: uppercase; color: var(--brilho); }
+.produto-detalhes p { margin: 0; }
+.produto-detalhes dl { margin: 0; }
+.produto-detalhes dl div { display: flex; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--grafite); }
+.produto-detalhes dl div:first-child { padding-top: 0; }
+.produto-detalhes dt { flex: 0 0 120px; font-weight: 700; }
+.produto-detalhes dd { margin: 0; }
+
+.relacionadas { max-width: var(--largura); margin: 72px auto 0; }
+
+@media (max-width: 860px) {
+  .produto-grade, .produto-detalhes { grid-template-columns: minmax(0, 1fr); }
+  .produto-detalhes { margin-top: 56px; }
+}
+
+/* Guarda o lugar até js/produto.js montar a peça, para o rodapé não pular. */
+.com-js .produto:has(> noscript) { min-height: 200vh; }
